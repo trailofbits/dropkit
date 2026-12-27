@@ -9,21 +9,12 @@ COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /usr/local/bin/
 USER vscode
 WORKDIR /home/vscode
 
-# Add ~/.local/bin to PATH for Claude Code
-ENV PATH="/home/vscode/.local/bin:$PATH"
-
-# Install Claude Code (installs to ~/.local/bin/claude)
-RUN curl -fsSL https://claude.ai/install.sh | bash && \
-    claude plugin marketplace add trailofbits/skills && \
-    claude plugin marketplace add anthropics/skills && \
-    claude plugin marketplace add obra/superpowers
-
 # Set environment variables
+ENV PATH="/home/vscode/.local/bin:$PATH"
 ENV DEVCONTAINER=true
 ENV EDITOR=nano
 
-# Configure zsh and add aliases
-RUN echo "export HISTFILE=\"\$HOME/.zsh_history_data/.zsh_history\"" >> ~/.zshrc && \
-    echo "alias yolo=\"claude --dangerously-skip-permissions\"" >> ~/.zshrc
+# Persist zsh history in the mounted volume.
+RUN echo "export HISTFILE=\"\$HOME/.zsh_history_data/.zsh_history\"" >> ~/.zshrc
 
 WORKDIR /workspace
