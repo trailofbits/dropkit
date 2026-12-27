@@ -1,21 +1,21 @@
 ---
 name: git-worktrees
-description: Use git worktrees when running multiple Claude Code instances in parallel for different features - creates isolated workspaces with separate branches and virtual environments
+description: Use a separate Git worktree, branch and virtual environment for each coding agent working in parallel.
 ---
 
 # Parallel Development with Git Worktrees
 
 ## Overview
 
-Git worktrees create isolated workspaces sharing the same repository, allowing work on multiple branches simultaneously without switching. This is essential when running multiple Claude Code instances in parallel.
+Git worktrees create isolated workspaces sharing the same repository, allowing work on multiple branches simultaneously without switching.
 
-**Core principle:** One worktree per Claude Code instance ensures isolation and prevents conflicts.
+**Core principle:** One worktree per agent ensures isolation and prevents conflicts.
 
 **Announce at start:** "I'm using the git-worktrees skill to set up an isolated workspace."
 
 ## When to Use
 
-- Running multiple Claude Code instances for different features
+- Running multiple coding agents for different features
 - Need to work on a feature branch while keeping main branch accessible
 - Parallel development on separate tasks
 
@@ -27,12 +27,12 @@ git worktree add ../dropkit-feature-a feature-a
 git worktree add ../dropkit-feature-b feature-b
 
 # Each worktree gets its own directory with full codebase
-# Run Claude Code in each directory independently
+# Run each agent in its own directory
 ```
 
 ## Guidelines for Parallel Instances
 
-1. **One worktree per Claude Code instance** - Never run multiple instances in the same directory
+1. **One worktree per agent** - Never run multiple instances in the same directory
 2. **Separate branches** - Each worktree should be on its own feature branch
 3. **Independent `uv sync`** - Run `uv sync` in each worktree (creates separate `.venv`)
 4. **Tests run independently** - Each worktree can run its own test suite without conflicts
